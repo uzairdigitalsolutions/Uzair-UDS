@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Uzair Digital Solutions – Business Suite</title>
+  <!-- Google Fonts for Urdu -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --blue: #0b6efd;
+      --purple: #7c3aed;
+      --text: #0f172a;
+      --radius: 10px;
+      --dark-bg: #1f2937;
+      --dark-card: #374151;
+      --dark-muted: #9ca3af;
+      --dark-text: #f3f4f6;
+    }
+
+    /* Light Mode */
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Nastaliq Urdu', system-ui, sans-serif;
+      direction: rtl;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      margin: 1.5rem auto;
+      padding: 0.75rem;
+    }
+    
+    .card {
+      background-color: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+      margin-top: 0.75rem;
+    }
+
+    .header {
+      background-image: linear-gradient(90deg, var(--blue), var(--purple));
+      color: #fff;
+    }
+    .logo {
+      background-color: #fff;
+      color: var(--blue);
+    }
+    .input-field {
+      border: 1px solid #e6e9ef;
+      border-radius: 8px;
+    }
+    .btn-primary {
+      background-image: linear-gradient(90deg, var(--blue), var(--purple));
+      color: #fff;
+    }
+    .btn-ghost {
+      background-color: #fff;
+      border: 1px solid #e6e9ef;
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+    }
+    .dark-mode .card {
+      background-color: var(--dark-card);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .dark-mode .header {
+      background-image: linear-gradient(90deg, #4f46e5, #9333ea);
+    }
+    .dark-mode .logo {
+      background-color: #4b5563;
+      color: #d1d5db;
+    }
+    .dark-mode .input-field {
+      background-color: var(--dark-card);
+      border-color: #4b5563;
+      color: var(--dark-text);
+    }
+    .dark-mode .btn-ghost {
+      background-color: var(--dark-card);
+      border: 1px solid #4b5563;
+      color: var(--dark-text);
+    }
+    .dark-mode table, .dark-mode th, .dark-mode td {
+      border-color: #4b5563;
+    }
+    .dark-mode .text-muted {
+      color: var(--dark-muted);
+    }
+    .dark-mode nav button.active {
+      background: linear-gradient(90deg, #4f46e5, #9333ea);
+      color: var(--dark-text);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      margin-top: 1rem;
+    }
+    .input-group label {
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+    }
+    .input-group input, .input-group textarea, .input-group select {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border-radius: 0.5rem;
+    }
+    .helper-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    /* Print styles for Invoice & Visitor Card */
+    @media print {
+      body {
+        background-color: #fff;
+        color: #000;
+      }
+      .app-container, .card, nav, .controls, .actions, .mode-toggle, .helper-text {
+        display: none !important;
+      }
+      .invoice-print-area, .visitor-card-print-area {
+        display: block !important;
+        border: 1px solid #000;
+        padding: 20px;
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="light-mode">
+  <div class="app-container">
+
+    <!-- Header / Branding -->
+    <header class="header p-4 flex items-center rounded-xl shadow-lg">
+      <div class="logo w-16 h-16 rounded-full flex items-center justify-center font-extrabold text-xl shadow-md">UD</div>
+      <div class="mr-4">
+        <h1 id="officeName" class="text-2xl font-bold">Uzair Digital Solutions</h1>
+        <p class="text-sm opacity-90">Professional · Digital Services</p>
+      </div>
+      <div class="mr-auto text-sm text-left">
+        <div><span id="officeEmail">info@uzairdigital.com</span> 📧</div>
+        <div><span id="officePhone">+92 300 1234567</span> 📞</div>
+      </div>
+    </header>
+
+    <!-- Branding Controls -->
+    <div class="card p-4">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="input-group">
+          <label for="officeNameInput">آفس / کمپنی کا نام</label>
+          <input type="text" id="officeNameInput" class="input-field" placeholder="Uzair Digital Solutions">
+          <p class="helper-text">یہاں اپنے دفتر یا کمپنی کا مکمل نام لکھیں۔</p>
+        </div>
+        <div class="input-group">
+          <label for="officeLogoInput">لوگو URL</label>
+          <input type="url" id="officeLogoInput" class="input-field" placeholder="https://example.com/logo.png">
+          <p class="helper-text">اگر آپ کے پاس لوگو ہے تو اس کا لنک یہاں دیں، ورنہ خالی چھوڑ دیں۔</p>
+        </div>
+        <div class="input-group">
+          <label for="officeEmailInput">ای میل</label>
+          <input type="email" id="officeEmailInput" class="input-field" placeholder="info@uzairdigital.com">
+          <p class="helper-text">سرکاری یا بزنس ای میل یہاں درج کریں۔</p>
+        </div>
+        <div class="input-group">
+          <label for="officePhoneInput">فون نمبر</label>
+          <input type="tel" id="officePhoneInput" class="input-field" placeholder="+92 300 1234567">
+          <p class="helper-text">رابطے کے لیے درست فون نمبر لکھیں۔</p>
+        </div>
+      </div>
+      <div class="flex gap-2 justify-end mt-4">
+        <button id="saveBrandBtn" class="btn-primary py-2 px-4 rounded-lg">سیو برانڈ</button>
+        <button id="resetAllDataBtn" class="btn-ghost py-2 px-4 rounded-lg">ری سیٹ تمام ڈیٹا</button>
+      </div>
+    </div>
+
+    <!-- Mode Toggle -->
+    <div class="flex justify-end mt-4">
+      <button id="modeToggle" class="mode-toggle py-2 px-4 rounded-full text-sm">
+        <span class="light-text">ڈارک موڈ</span>
+        <span class="dark-text hidden">لائٹ موڈ</span>
+      </button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 mt-4 overflow-x-auto scrollbar-none">
+      <button data-tab="dashboard" class="py-2 px-4 rounded-lg btn-primary whitespace-nowrap">ڈیش بورڈ</button>
+      <button data-tab="attendance" class="py-2 px-4 rounded-lg btn-ghost whitespace-nowrap">حاضری</button>
+      <button data-tab="invoice" class="py-2 px-4 rounded-lg btn-ghost whitespace-nowrap">انوائس</button>
+      <button data-tab="crm" class="py-2 px-4 rounded-lg btn-ghost whitespace-nowrap">CRM کلائنٹس</button>
+      <button data-tab="inventory" class="py-2 px-4 rounded-lg btn-ghost whitespace-nowrap">انوینٹری</button>
+      <button data-tab="tasks" class="py-2 px-4 rounded-lg btn-ghost whitespace-nowrap">ٹاسک</button>
+      <button data-tab="visitor" class="py-2 px-4 rounded-lg btn-ghost whitespace-nowrap">وزیٹر</button>
+      <button data-tab="leave" class="py-2 px-4 rounded-lg btn-ghost whitespace-nowrap">چھٹیاں</button>
+      <button data-tab="data" class="py-2 px-4 rounded-lg btn-ghost whitespace-nowrap">ڈیٹا</button>
+    </nav>
+
+    <!-- Panels Container -->
+    <div id="panels">
+      <!-- Dashboard Panel -->
+      <div id="dashboardPanel" class="tab-panel card p-4">
+        <p class="helper-text text-center mb-4">یہ حصہ ایک نظر میں آج کی تمام اہم معلومات دکھائے گا۔</p>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+          <div class="p-4 rounded-lg shadow-md bg-gray-100 dark:bg-gray-700">
+            <h4 class="text-sm">کل ملازمین</h4>
+            <div id="kpiEmployees" class="text-2xl font-bold">0</div>
+          </div>
+          <div class="p-4 rounded-lg shadow-md bg-gray-100 dark:bg-gray-700">
+            <h4 class="text-sm">آج کی حاضری</h4>
+            <div id="kpiAttendance" class="text-2xl font-bold">0</div>
+          </div>
+          <div class="p-4 rounded-lg shadow-md bg-gray-100 dark:bg-gray-700">
+            <h4 class="text-sm">آج کے وزیٹر</h4>
+            <div id="kpiVisitors" class="text-2xl font-bold">0</div>
+          </div>
+          <div class="p-4 rounded-lg shadow-md bg-gray-100 dark:bg-gray-700">
+            <h4 class="text-sm">Pending Invoices</h4>
+            <div id="kpiInvoices" class="text-2xl font-bold">0</div>
+          </div>
+          <div class="p-4 rounded-lg shadow-md bg-gray-100 dark:bg-gray-700">
+            <h4 class="text-sm">Open Tasks</h4>
+            <div id="kpiTasks" class="text-2xl font-bold">0</div>
+          </div>
+        </div>
+        <div class="flex gap-2 justify-center mt-4">
+          <button id="quickAddEmp" class="btn-primary py-2 px-4 rounded-lg">ملازم شامل کریں</button>
+          <button id="quickNewInvoice" class="btn-primary py-2 px-4 rounded-lg">نیو انوائس</button>
+          <button id="quickAddVisitor" class="btn-primary py-2 px-4 rounded-lg">وزیٹر شامل کریں</button>
+        </div>
+      </div>
+
+      <!-- Attendance Panel -->
+      <div id="attendancePanel" class="tab-panel card p-4 hidden">
+        <p class="helper-text text-center mb-4">یہاں آپ ملازمین کی حاضری اور ڈیٹا کا انتظام کر سکتے ہیں۔</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-lg font-bold">ملازمین کا اندراج</h3>
+            <div class="input-group">
+              <label for="empNameInput">ملازم کا نام</label>
+              <input type="text" id="empNameInput" class="input-field" placeholder="Ahmed Khan">
+              <p class="helper-text">ملازم یا اسٹاف کا نام لکھیں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="empRoleInput">عہدہ</label>
+              <input type="text" id="empRoleInput" class="input-field" placeholder="Office Assistant">
+              <p class="helper-text">ملازم کا رول یا ڈیزگنیشن درج کریں۔</p>
+            </div>
+            <div class="flex justify-end mt-4">
+              <button id="addEmpBtn" class="btn-primary py-2 px-4 rounded-lg">ملازم شامل کریں</button>
+            </div>
+            <h4 class="text-sm font-bold mt-4">ملازمین کی فہرست</h4>
+            <table class="w-full mt-2 text-sm text-center">
+              <thead>
+                <tr class="bg-gray-100 dark:bg-gray-700">
+                  <th class="p-2">#</th>
+                  <th class="p-2">نام</th>
+                  <th class="p-2">عہدہ</th>
+                  <th class="p-2">ایکشن</th>
+                </tr>
+              </thead>
+              <tbody id="empsTableBody"></tbody>
+            </table>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold">حاضری</h3>
+            <div class="input-group">
+              <label for="attEmpSelect">ملازم منتخب کریں</label>
+              <select id="attEmpSelect" class="input-field">
+                <option value="">منتخب کریں</option>
+              </select>
+            </div>
+            <div class="flex gap-2 mt-4">
+              <button id="checkInBtn" class="btn-primary py-2 px-4 rounded-lg flex-1">چیک ان</button>
+              <button id="checkOutBtn" class="btn-ghost py-2 px-4 rounded-lg flex-1">چیک آؤٹ</button>
+            </div>
+            <p class="helper-text mt-2 text-center">چیک ان: جب ملازم آئے، چیک آؤٹ: جب ملازم جائے</p>
+
+            <h4 class="text-sm font-bold mt-4">آج کی حاضری</h4>
+            <table class="w-full mt-2 text-sm text-center">
+              <thead>
+                <tr class="bg-gray-100 dark:bg-gray-700">
+                  <th class="p-2">نام</th>
+                  <th class="p-2">چیک ان</th>
+                  <th class="p-2">چیک آؤٹ</th>
+                </tr>
+              </thead>
+              <tbody id="attTableBody"></tbody>
+            </table>
+            <div class="flex justify-end mt-4">
+              <button id="exportAttendanceBtn" class="btn-ghost py-2 px-4 rounded-lg">CSV ایکسپورٹ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Invoice Panel -->
+      <div id="invoicePanel" class="tab-panel card p-4 hidden">
+        <p class="helper-text text-center mb-4">یہاں آپ انوائس بنا سکتے ہیں، آئٹمز شامل کر سکتے ہیں، اور اسے پرنٹ کر سکتے ہیں۔</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <div class="input-group">
+              <label for="invClientInput">کلائنٹ کا نام</label>
+              <input type="text" id="invClientInput" class="input-field" placeholder="Customer Name">
+              <p class="helper-text">جس کسٹمر کے لیے انوائس بنا رہے ہیں، اس کا نام لکھیں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="invNoInput">انوائس نمبر</label>
+              <input type="text" id="invNoInput" class="input-field" placeholder="INV-001">
+              <p class="helper-text">سسٹم خودکار نمبر بھی دے سکتا ہے، لیکن آپ چاہیں تو خود لکھیں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="invDateInput">تاریخ</label>
+              <input type="date" id="invDateInput" class="input-field">
+              <p class="helper-text">آج کی یا کلائنٹ کی مطلوبہ تاریخ لکھیں۔</p>
+            </div>
+          </div>
+          <div>
+            <div class="input-group">
+              <label for="invItemInput">آئٹم / سروس</label>
+              <input type="text" id="invItemInput" class="input-field" placeholder="Product/Service Name">
+              <p class="helper-text">پروڈکٹ یا سروس کا نام درج کریں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="invPriceInput">قیمت (روپے)</label>
+              <input type="number" id="invPriceInput" class="input-field" placeholder="1000">
+              <p class="helper-text">فی یونٹ قیمت لکھیں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="invQuantityInput">مقدار</label>
+              <input type="number" id="invQuantityInput" class="input-field" placeholder="1">
+              <p class="helper-text">کتنے آئٹمز ہیں وہ لکھیں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="invTaxInput">ٹیکس فیصد (%)</label>
+              <input type="number" id="invTaxInput" class="input-field" placeholder="10">
+              <p class="helper-text">اگر ٹیکس ہے تو یہاں فیصد میں لکھیں۔</p>
+            </div>
+            <div class="flex justify-end mt-4">
+              <button id="addInvItemBtn" class="btn-primary py-2 px-4 rounded-lg">آئٹم شامل کریں</button>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="text-sm font-bold mt-4">آئٹم کی فہرست</h4>
+        <table class="w-full mt-2 text-sm text-center">
+          <thead>
+            <tr class="bg-gray-100 dark:bg-gray-700">
+              <th class="p-2">#</th>
+              <th class="p-2">آئٹم</th>
+              <th class="p-2">مقدار</th>
+              <th class="p-2">قیمت</th>
+              <th class="p-2">ٹیکس</th>
+              <th class="p-2">ٹوٹل</th>
+              <th class="p-2">ایکشن</th>
+            </tr>
+          </thead>
+          <tbody id="invItemsTableBody"></tbody>
+        </table>
+        
+        <div class="flex justify-between items-center mt-4">
+          <div class="text-sm">
+            <p><strong>سب ٹوٹل:</strong> <span id="invSubTotal">0</span> روپے</p>
+            <p><strong>ٹیکس ٹوٹل:</strong> <span id="invTaxTotal">0</span> روپے</p>
+            <p><strong>گرینڈ ٹوٹل:</strong> <span id="invGrandTotal">0</span> روپے</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="printInvoiceBtn" class="btn-ghost py-2 px-4 rounded-lg">پرنٹ انوائس</button>
+            <button id="saveInvoiceBtn" class="btn-primary py-2 px-4 rounded-lg">سیو انوائس</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- CRM Panel -->
+      <div id="crmPanel" class="tab-panel card p-4 hidden">
+        <p class="helper-text text-center mb-4">یہاں آپ اپنے تمام کلائنٹس کا ڈیٹا محفوظ رکھ سکتے ہیں۔</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-lg font-bold">کلائنٹ کا اندراج</h3>
+            <div class="input-group">
+              <label for="custNameInput">کسٹمر کا نام</label>
+              <input type="text" id="custNameInput" class="input-field" placeholder="John Doe">
+              <p class="helper-text">کلائنٹ یا کسٹمر کا مکمل نام لکھیں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="custPhoneInput">فون نمبر</label>
+              <input type="tel" id="custPhoneInput" class="input-field" placeholder="+92 3XX XXXXXXX">
+              <p class="helper-text">کسٹمر کا فون نمبر درج کریں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="custEmailInput">ای میل</label>
+              <input type="email" id="custEmailInput" class="input-field" placeholder="john.doe@example.com">
+              <p class="helper-text">اگر کسٹمر کا ای میل ہے تو یہاں لکھیں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="custNotesInput">نوٹس</label>
+              <textarea id="custNotesInput" class="input-field" rows="3" placeholder="Additional notes about the customer..."></textarea>
+              <p class="helper-text">کسٹمر کے بارے میں کوئی بھی اضافی نوٹس یہاں لکھیں۔</p>
+            </div>
+            <div class="flex justify-end mt-4">
+              <button id="addCustBtn" class="btn-primary py-2 px-4 rounded-lg">کلائنٹ شامل کریں</button>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold">کلائنٹس کی فہرست</h3>
+            <div class="input-group">
+              <label for="custSearchInput">کسٹمر تلاش کریں</label>
+              <input type="text" id="custSearchInput" class="input-field" placeholder="Search by name or phone...">
+              <p class="helper-text">نام یا فون نمبر سے کلائنٹ تلاش کریں۔</p>
+            </div>
+            <table class="w-full mt-2 text-sm text-center">
+              <thead>
+                <tr class="bg-gray-100 dark:bg-gray-700">
+                  <th class="p-2">#</th>
+                  <th class="p-2">نام</th>
+                  <th class="p-2">فون</th>
+                  <th class="p-2">ای میل</th>
+                  <th class="p-2">ایکشن</th>
+                </tr>
+              </thead>
+              <tbody id="custTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Inventory Panel -->
+      <div id="inventoryPanel" class="tab-panel card p-4 hidden">
+        <p class="helper-text text-center mb-4">یہاں آپ اپنے پروڈکٹس اور اسٹاک کا انتظام کر سکتے ہیں۔</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-lg font-bold">پروڈکٹ کا اندراج</h3>
+            <div class="input-group">
+              <label for="prodNameInput">پروڈکٹ کا نام</label>
+              <input type="text" id="prodNameInput" class="input-field" placeholder="Product A">
+              <p class="helper-text">پروڈکٹ یا آئٹم کا نام لکھیں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="prodSkuInput">SKU / کوڈ</label>
+              <input type="text" id="prodSkuInput" class="input-field" placeholder="SKU123">
+              <p class="helper-text">پروڈکٹ کا منفرد کوڈ یا SKU درج کریں۔</p>
+            </div>
+            <div class="input-group">
+              <label for="prodStockInput">اسٹاک مقدار</label>
+              <input type="number" id="prodStockInput" class="input-field" placeholder="100">
+              <p class="helper-text">اس وقت اسٹاک میں کتنے یونٹ موجود ہیں۔</p>
+            </div>
+            <div class="input-gr
